@@ -1,0 +1,50 @@
+schema_version: 1
+
+context:
+  version: "1.0.0"
+
+package:
+  name: cmreshandler
+  version: ${{ version }}
+
+source:
+  url: https://github.com/cmanaha/python-elasticsearch-logger/archive/${{ version }}.tar.gz
+  sha256: d7b2299f070c4bdc18dacaa5263d1f187acaac91e5e34e5e17bb514530a1daee
+  patches:
+    - 0001-Exclude-tests-from-installation.patch
+
+build:
+  number: 3
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - elasticsearch
+    - requests
+
+tests:
+  - python:
+      imports:
+        - cmreslogging
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE.md
+  summary: Python Elasticsearch handler for the standard python logging framework
+  homepage: https://github.com/cmanaha/python-elasticsearch-logger
+  repository: https://github.com/cmanaha/python-elasticsearch-logger
+  documentation: https://github.com/cmanaha/python-elasticsearch-logger/blob/master/README.rst
+
+extra:
+  recipe-maintainers:
+    - chrisburr
